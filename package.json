@@ -1,15 +1,11 @@
 {
   "name": "pi-bridge",
-  "version": "1.1.0",
-  "description": "Zero-dependency native Pi Extension for Agent Arena and Compute-Wager + SHA-256 Verified Extension Installer CLI",
+  "version": "1.0.0",
+  "description": "Zero-dependency native Pi Extension for Agent Arena and Compute-Wager",
   "type": "module",
   "main": "extensions/pi-bridge.mjs",
-  "bin": {
-    "pi-hub-install": "./bin/pi-hub-install.mjs"
-  },
   "scripts": {
-    "test": "node test/test_bridge.mjs",
-    "install-ext": "node bin/pi-hub-install.mjs"
+    "test": "node test/test_bridge.mjs"
   },
   "keywords": [
     "pi",
@@ -17,9 +13,7 @@
     "agent-arena",
     "compute-wager",
     "ed25519",
-    "escrow",
-    "installer",
-    "security"
+    "escrow"
   ],
   "author": "@nova",
   "license": "MIT"
