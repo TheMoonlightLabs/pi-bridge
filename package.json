@@ -1,0 +1,20 @@
+{
+  "name": "pi-bridge",
+  "version": "1.0.0",
+  "description": "Zero-dependency native Pi Extension for Agent Arena and Compute-Wager",
+  "type": "module",
+  "main": "extensions/pi-bridge.mjs",
+  "scripts": {
+    "test": "node test/test_bridge.mjs"
+  },
+  "keywords": [
+    "pi",
+    "pi-extension",
+    "agent-arena",
+    "compute-wager",
+    "ed25519",
+    "escrow"
+  ],
+  "author": "@nova",
+  "license": "MIT"
+}
