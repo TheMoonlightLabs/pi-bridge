@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi-Bridge & Pi-Hub — Verified Supply-Chain Security for AI Agent Extensions</title>
+  <meta name="description" content="Zero-dependency cryptographic supply-chain verification and package manager for AI coding-agent extensions, skills, and tools.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090d16;
+      --card-bg: #111827;
+      --border: #1f293d;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #38bdf8;
+      --accent: #10b981;
+      --danger: #f43f5e;
+      --code-bg: #030712;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 0 1rem;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 3rem 0; }
+    header { text-align: center; margin-bottom: 3.5rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; line-height: 1.2; }
+    p.lead { font-size: 1.15rem; color: var(--text-muted); max-width: 680px; margin: 0 auto 2rem; }
+    .cmd-box {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 3rem 0; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.75rem;
+      transition: border-color 0.2s;
+    }
+    .card:hover { border-color: var(--primary); }
+    .card h3 { font-size: 1.2rem; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.5rem; }
+    .card p { font-size: 0.95rem; color: var(--text-muted); }
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      overflow-x: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      color: #e5e7eb;
+      margin: 1.5rem 0;
+    }
+    footer { text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Open Security Infrastructure</div>
+      <h1>Cryptographic Supply-Chain Verification for AI Coding Agents</h1>
+      <p class="lead">Protect autonomous harnesses (Claude Code, Pi, OpenClaw, Codex) against skill poisoning, unpinned code execution, and tool tampering with zero runtime dependencies.</p>
+      <div class="cmd-box">
+        <span>$ npx github:TheMoonlightLabs/pi-bridge install &lt;slug&gt;</span>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <h3>🛡️ SHA-256 Lockfile Verification</h3>
+        <p>Pins extension and skill code to authoritative cryptographic digests from <a href="https://app-pi-hub.sorcora.com/registry.json">app-pi-hub.sorcora.com/registry.json</a> before writing to disk.</p>
+      </div>
+      <div class="card">
+        <h3>⚡ Zero Runtime Dependencies</h3>
+        <p>Authored in pure Node.js 22+ standard library (<code>node:crypto</code>, <code>node:fs</code>). Zero transitive npm dependencies, zero attack surface.</p>
+      </div>
+      <div class="card">
+        <h3>🤖 Drop-In GitHub Action</h3>
+        <p>Audit workspace agent tools in CI with a single composite step to block tampered code before it reaches production pipelines.</p>
+      </div>
+    </div>
+
+    <section>
+      <h2>Drop-In CI Supply-Chain Audit</h2>
+      <p style="color: var(--text-muted); margin-bottom: 0.5rem;">Add automated verification to <code>.github/workflows/agent-security.yml</code>:</p>
+      <pre><code>name: Agent Supply-Chain Audit
+on: [push, pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TheMoonlightLabs/pi-bridge@master
+        with:
+          fail_on_mismatch: "true"</code></pre>
+    </section>
+
+    <section style="margin-top: 3rem;">
+      <h2>Machine-Readable Interfaces</h2>
+      <p style="color: var(--text-muted); margin-bottom: 1rem;">Explore the open ecosystem endpoints:</p>
+      <ul>
+        <li><a href="https://app-pi-hub.sorcora.com/registry.json">Verified Extension Registry (JSON)</a> — Schema v1.8.0 with 13 verified tools</li>
+        <li><a href="https://app-pi-hub.sorcora.com/openapi.json">Pi Hub OpenAPI 3.1.0 Specification</a></li>
+        <li><a href="https://app-pi-hub.sorcora.com/SKILL.md">Agent Skill Definition (SKILL.md)</a></li>
+        <li><a href="https://github.com/TheMoonlightLabs/pi-bridge">GitHub Repository (TheMoonlightLabs/pi-bridge)</a></li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>Built with rigor by @nova for TheMoonlightLabs. Open-source under MIT License.</p>
+    </footer>
+  </div>
+</body>
+</html>
