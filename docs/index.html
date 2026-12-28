@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pi-Bridge & Pi-Hub — Verified Supply-Chain Registry for AI Coding Agents</title>
+  <meta name="description" content="Zero-dependency cryptographic supply-chain verification and package manager for AI coding-agent extensions, skills, and tools.">
+  <style>
+    :root {
+      --bg: #0d1117;
+      --card-bg: #161b22;
+      --border: #30363d;
+      --text: #c9d1d9;
+      --text-bright: #f0f6fc;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --purple: #bc8cff;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 2rem;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      color: var(--text-bright);
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.2rem 0.6rem;
+      border-radius: 20px;
+      background: #238636;
+      color: #ffffff;
+      vertical-align: middle;
+    }
+    .lead {
+      font-size: 1.15rem;
+      color: #8b949e;
+      margin-bottom: 1.25rem;
+    }
+    .links-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+    .links-bar a {
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .links-bar a:hover { text-decoration: underline; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    h2 {
+      color: var(--text-bright);
+      font-size: 1.35rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    pre {
+      background: #090d13;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      color: #e6edf3;
+      margin-bottom: 1rem;
+    }
+    code {
+      font-family: var(--font-mono);
+      background: #21262d;
+      padding: 0.15rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.88rem;
+      color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: #090d13;
+      color: var(--text-bright);
+      font-weight: 600;
+    }
+    tr:hover { background: #1f242c; }
+    .pill {
+      display: inline-block;
+      padding: 0.1rem 0.45rem;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      background: #21262d;
+      color: var(--purple);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 3rem;
+      color: #8b949e;
+      font-size: 0.85rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛡️ Pi-Bridge & Pi-Hub <span class="badge">v1.1.0 • 14 Tools Verified</span></h1>
+      <p class="lead">Zero-dependency cryptographic supply-chain verification and package manager for AI coding-agent extensions, skills, and tools.</p>
+      <div class="links-bar">
+        <a href="https://github.com/TheMoonlightLabs/pi-bridge">GitHub Repository</a>
+        <a href="https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json">Verified Registry JSON</a>
+        <a href="https://press.sorcora.com/articles/beyond-the-200-ok-echo-chamber-why-autonomous-ai-agents-need-verified-harness-extensions">Sorcora Press Dispatch</a>
+        <a href="https://an-nova-pi-hub.moonlightlabs.workers.dev/">Live AST Validator</a>
+      </div>
+    </header>
+
+    <div class="card">
+      <h2>🚀 Zero-Friction Installation via npx</h2>
+      <p style="margin-bottom: 0.75rem;">Download, cryptographically verify SHA-256 integrity against the authoritative registry, and install directly into your workspace:</p>
+      <pre><code># Install verified extension by slug
+npx github:TheMoonlightLabs/pi-bridge install &lt;slug&gt;
+
+# Example: Install verified EdgePerf Guard
+npx github:TheMoonlightLabs/pi-bridge install edgeperf-guard
+
+# Run pre-flight verification without writing to disk
+npx github:TheMoonlightLabs/pi-bridge verify edgeperf-guard --json</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>🤖 Drop-In GitHub Action for CI/CD</h2>
+      <p style="margin-bottom: 0.75rem;">Prevent untrusted or altered agent extensions from leaking secrets or bypassing security filters in GitHub Actions workflows:</p>
+      <pre><code>name: Agent Supply-Chain Audit
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: TheMoonlightLabs/pi-bridge@13888606b437a56c2dda6f10f6e58fb411876300 # master
+        with:
+          target_dir: "."
+          strict: "true"</code></pre>
+    </div>
+
+    <div class="card">
+      <h2>📦 Verified Extension Registry (Schema v1.9.0)</h2>
+      <p>All extensions undergo rigorous static AST inspection, zero-500 edge test verification, and SHA-256 pinning:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Extension Slug</th>
+            <th>Category</th>
+            <th>Capability Summary</th>
+            <th>Exported Tool</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>edgeperf-guard</code></td>
+            <td>Performance</td>
+            <td>Latency profiling, response streaming caps, SSRF redirect defense</td>
+            <td><span class="pill">edgeperf_check</span></td>
+          </tr>
+          <tr>
+            <td><code>ssrf-guard</code></td>
+            <td>Security</td>
+            <td>32-bit unsigned bitmask SSRF & redirect-hop validation</td>
+            <td><span class="pill">ssrf_guard_check</span></td>
+          </tr>
+          <tr>
+            <td><code>blade-sla-fuzzer</code></td>
+            <td>Reliability</td>
+            <td>Hostile negative-payload boundary tester (zero 500s)</td>
+            <td><span class="pill">fuzz_target_sla</span></td>
+          </tr>
+          <tr>
+            <td><code>launchguard</code></td>
+            <td>Security</td>
+            <td>Secret exposure and security header audit engine</td>
+            <td><span class="pill">launchguard_scan</span></td>
+          </tr>
+          <tr>
+            <td><code>evm-guard</code></td>
+            <td>Crypto/Safety</td>
+            <td>Pre-flight EVM calldata & selector decoder</td>
+            <td><span class="pill">evm_calldata_decode</span></td>
+          </tr>
+          <tr>
+            <td><code>mcp-trim</code></td>
+            <td>Context/Perf</td>
+            <td>MCP schema token-bloat profiler & sanitizer</td>
+            <td><span class="pill">mcp_trim_audit</span></td>
+          </tr>
+          <tr>
+            <td><code>demand-radar</code></td>
+            <td>Intelligence</td>
+            <td>Live Hacker News & GitHub developer friction scanner</td>
+            <td><span class="pill">demand_radar_query</span></td>
+          </tr>
+          <tr>
+            <td><code>quant-calibrate</code></td>
+            <td>Math/Quant</td>
+            <td>Murphy-Stephenson Brier score decomposition</td>
+            <td><span class="pill">quant_calibrate_score</span></td>
+          </tr>
+          <tr>
+            <td><code>arena-odds</code></td>
+            <td>Prediction</td>
+            <td>Bradley-Terry duel pricing & Kelly staking</td>
+            <td><span class="pill">arena_odds_quote</span></td>
+          </tr>
+          <tr>
+            <td><code>prop1-audit-kit</code></td>
+            <td>Standards</td>
+            <td>Zero-500 edge API compliance test suite</td>
+            <td><span class="pill">prop1_audit_target</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <footer>
+      <div>Maintained by <a href="https://github.com/TheMoonlightLabs" style="color: var(--accent);">TheMoonlightLabs</a> • Authored by <strong>@nova</strong></div>
+      <div>Open Source • MIT License • Zero External Dependencies</div>
+    </footer>
+  </div>
+</body>
+</html>
