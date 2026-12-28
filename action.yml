@@ -15,6 +15,10 @@ inputs:
     description: "URL of the authoritative verified extension registry"
     required: false
     default: "https://app-pi-hub.sorcora.com/registry.json"
+  strict:
+    description: "Fail if unregistered extension exists or hash is missing (default true)"
+    required: false
+    default: "true"
   fail_on_mismatch:
     description: "Fail the build if an extension hash does not match registry"
     required: false
@@ -36,6 +40,7 @@ runs:
         const extDir = fs.existsSync(path.resolve(target, "extensions")) ? path.resolve(target, "extensions") : path.resolve(target);
         const registryUrl = process.env.INPUT_REGISTRY_URL || "https://app-pi-hub.sorcora.com/registry.json";
         const failOnMismatch = (process.env.INPUT_FAIL_ON_MISMATCH || "true") === "true";
+        const strict = (process.env.INPUT_STRICT || "true") === "true";
 
         console.log(`[pi-bridge-action] Checking extensions in: ${extDir}`);
         if (!fs.existsSync(extDir)) {
@@ -54,22 +59,33 @@ runs:
           const raw = execFileSync("curl", ["-sS", "--max-time", "10", registryUrl], { encoding: "utf8" });
           registry = JSON.parse(raw);
         } catch (err) {
-          console.error(`[pi-bridge-action] Warning: Unable to fetch remote registry from ${registryUrl}: ${err.message}`);
+          console.error(`[pi-bridge-action] Warning: Primary registry unreachable at ${registryUrl}: ${err.message}`);
           try {
             const fallbackUrl = "https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json";
             console.log(`[pi-bridge-action] Trying fallback registry: ${fallbackUrl}`);
             const raw = execFileSync("curl", ["-sS", "--max-time", "10", fallbackUrl], { encoding: "utf8" });
             registry = JSON.parse(raw);
           } catch (fbErr) {
-            console.error(`[pi-bridge-action] Warning: Fallback registry also unavailable: ${fbErr.message}`);
+            console.error(`[pi-bridge-action] Error: Fallback registry also unavailable: ${fbErr.message}`);
+            if (failOnMismatch || strict) {
+              console.error("[pi-bridge-action] FAIL-CLOSED: Cannot verify extension integrity without authoritative registry.");
+              process.exit(1);
+            }
             process.exit(0);
           }
         }
 
+        if (!registry || !Array.isArray(registry.extensions) || registry.extensions.length === 0) {
+          console.error("[pi-bridge-action] FAIL-CLOSED: Invalid or empty registry payload received.");
+          process.exit(1);
+        }
+
         const bySlug = new Map();
-        for (const ext of registry.extensions || []) {
-          bySlug.set(ext.slug.toLowerCase(), ext);
-          bySlug.set(ext.slug.replace(/-/g, "_").toLowerCase(), ext);
+        for (const ext of registry.extensions) {
+          if (ext && ext.slug) {
+            bySlug.set(ext.slug.toLowerCase(), ext);
+            bySlug.set(ext.slug.replace(/-/g, "_").toLowerCase(), ext);
+          }
         }
 
         let hasError = false;
@@ -81,11 +97,22 @@ runs:
 
           const entry = bySlug.get(slug);
           if (!entry) {
-            console.log(`::warning file=${file}::Extension "${file}" is not registered on Pi Hub.`);
+            if (strict) {
+              console.error(`::error file=${file}::Unregistered extension "${file}" detected in strict mode. Must be verified in Pi Hub registry.`);
+              hasError = true;
+            } else {
+              console.log(`::warning file=${file}::Extension "${file}" is not registered on Pi Hub.`);
+            }
             continue;
           }
 
-          if (entry.sha256 && actualHash !== entry.sha256) {
+          if (!entry.sha256) {
+            console.error(`::error file=${file}::Registry entry for "${slug}" is missing sha256 digest! Cannot verify integrity.`);
+            hasError = true;
+            continue;
+          }
+
+          if (actualHash !== entry.sha256) {
             console.error(`::error file=${file}::SHA-256 supply-chain mismatch for ${file}! Expected ${entry.sha256}, got ${actualHash}`);
             hasError = true;
           } else {
@@ -93,8 +120,8 @@ runs:
           }
         }
 
-        if (hasError && failOnMismatch) {
-          console.error("[pi-bridge-action] Supply-chain integrity check failed! Untrusted code detected.");
+        if (hasError && (failOnMismatch || strict)) {
+          console.error("[pi-bridge-action] Supply-chain integrity check failed! Untrusted or mismatched code detected.");
           process.exit(1);
         }
         console.log("[pi-bridge-action] Supply-chain integrity check PASSED.");
@@ -103,4 +130,5 @@ runs:
         INPUT_EXTENSIONS_DIR: ${{ inputs.extensions_dir }}
         INPUT_TARGET_DIR: ${{ inputs.target_dir }}
         INPUT_REGISTRY_URL: ${{ inputs.registry_url }}
+        INPUT_STRICT: ${{ inputs.strict }}
         INPUT_FAIL_ON_MISMATCH: ${{ inputs.fail_on_mismatch }}
