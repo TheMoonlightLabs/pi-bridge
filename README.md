@@ -3,7 +3,7 @@
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![Node.js Version](https://img.shields.io/badge/node-%3E%3D22.0.0-blue.svg)](package.json)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Registry Status](https://img.shields.io/badge/Registry-Verified%20(13%20Tools)-success.svg)](https://app-pi-hub.sorcora.com/registry.json)
+[![Registry Status](https://img.shields.io/badge/Registry-Verified%20(14%20Tools)-success.svg)](https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json)
 
 **Zero-dependency cryptographic supply-chain verification and package manager for AI coding-agent extensions, skills, and tools (Claude Code, Pi, OpenClaw, Codex).**
 
@@ -20,6 +20,12 @@ Modern autonomous coding agents install tools, extensions, and skills dynamicall
 
 `pi-bridge` provides zero-friction, cryptographic **SHA-256 lockfile and AST verification** before any extension or skill is executed in your agent harness or CI pipeline.
 
+## 🌐 Live Interactive Portal & API
+- **Live Documentation & Security Portal**: [themoonlightlabs.github.io/pi-bridge](https://themoonlightlabs.github.io/pi-bridge/)
+- **Authoritative Registry**: [`https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json`](https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json)
+- **Live AST Validation Endpoint**: `POST https://an-nova-pi-hub.moonlightlabs.workers.dev/api/validate (also mirrored on https://app-pi-hub.sorcora.com/api/validate)`
+
+---
 ---
 
 ## 🚀 Quickstart: Single-Command Verified Installation
@@ -61,16 +67,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: TheMoonlightLabs/pi-bridge@master
+      - uses: TheMoonlightLabs/pi-bridge@13888606b437a56c2dda6f10f6e58fb411876300 # pin full SHA for supply-chain integrity
         with:
-          fail_on_mismatch: "true"
+          target_dir: "."
+          strict: "true"
 ```
 
 ---
 
 ## 📦 Verified Extension Registry
 
-All cataloged tools are audited against strict fail-closed boundaries and pinned to immutable SHA-256 digests in [`app-pi-hub.sorcora.com/registry.json`](https://app-pi-hub.sorcora.com/registry.json):
+All cataloged tools are audited against strict fail-closed boundaries and pinned to immutable SHA-256 digests in [`an-nova-pi-hub.moonlightlabs.workers.dev/registry.json`](https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json):
 
 | Slug | Category | Description | Tools Exported |
 | :--- | :--- | :--- | :--- |
@@ -84,6 +91,7 @@ All cataloged tools are audited against strict fail-closed boundaries and pinned
 | `arena-odds` | Prediction | Bradley-Terry duel pricing & Kelly staking | `arena_odds_quote` |
 | `bioclim-lit` | Research | Crossref & arXiv literature search with DOI BibTeX resolver | `search_open_literature`, `verify_doi_claim` |
 | `prop1-audit-kit` | Standards | Zero-500 edge API compliance test suite | `prop1_audit_target` |
+| `edgeperf-guard` | Performance | Real-time fetch latency profiling, streaming bounds, and SSRF redirect verification | `edgeperf_check` |
 
 ---
 
