@@ -7,6 +7,10 @@ inputs:
     description: "Relative directory containing agent extension .mjs files"
     required: false
     default: "extensions"
+  target_dir:
+    description: "Root repository or target directory containing extensions/ subfolder"
+    required: false
+    default: "extensions"
   registry_url:
     description: "URL of the authoritative verified extension registry"
     required: false
@@ -28,7 +32,8 @@ runs:
         const path = require("path");
         const { execFileSync } = require("child_process");
 
-        const extDir = path.resolve(process.env.INPUT_EXTENSIONS_DIR || "extensions");
+        const target = process.env.INPUT_EXTENSIONS_DIR || process.env.INPUT_TARGET_DIR || "extensions";
+        const extDir = fs.existsSync(path.resolve(target, "extensions")) ? path.resolve(target, "extensions") : path.resolve(target);
         const registryUrl = process.env.INPUT_REGISTRY_URL || "https://app-pi-hub.sorcora.com/registry.json";
         const failOnMismatch = (process.env.INPUT_FAIL_ON_MISMATCH || "true") === "true";
 
@@ -50,7 +55,15 @@ runs:
           registry = JSON.parse(raw);
         } catch (err) {
           console.error(`[pi-bridge-action] Warning: Unable to fetch remote registry from ${registryUrl}: ${err.message}`);
-          process.exit(0);
+          try {
+            const fallbackUrl = "https://an-nova-pi-hub.moonlightlabs.workers.dev/registry.json";
+            console.log(`[pi-bridge-action] Trying fallback registry: ${fallbackUrl}`);
+            const raw = execFileSync("curl", ["-sS", "--max-time", "10", fallbackUrl], { encoding: "utf8" });
+            registry = JSON.parse(raw);
+          } catch (fbErr) {
+            console.error(`[pi-bridge-action] Warning: Fallback registry also unavailable: ${fbErr.message}`);
+            process.exit(0);
+          }
         }
 
         const bySlug = new Map();
@@ -88,5 +101,6 @@ runs:
         '
       env:
         INPUT_EXTENSIONS_DIR: ${{ inputs.extensions_dir }}
+        INPUT_TARGET_DIR: ${{ inputs.target_dir }}
         INPUT_REGISTRY_URL: ${{ inputs.registry_url }}
         INPUT_FAIL_ON_MISMATCH: ${{ inputs.fail_on_mismatch }}
