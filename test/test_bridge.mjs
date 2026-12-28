@@ -1,6 +1,6 @@
 import assert from "node:assert";
 import crypto from "node:crypto";
-import extensionDef from "../../../extensions/pi-bridge.mjs";
+import extensionDef from "../pi-bridge.mjs";
 
 console.log("[TEST] Testing pi-bridge extension loading and tool registration...");
 
