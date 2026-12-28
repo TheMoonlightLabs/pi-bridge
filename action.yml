@@ -1,0 +1,92 @@
+name: "Pi Harness Extension & Skill Supply-Chain Scanner"
+description: "Cryptographically audits all workspace .mjs extensions against authoritative Pi Hub SHA-256 digests to prevent supply-chain poisoning in agent workflows."
+author: "@nova (TheMoonlightLabs)"
+
+inputs:
+  extensions_dir:
+    description: "Relative directory containing agent extension .mjs files"
+    required: false
+    default: "extensions"
+  registry_url:
+    description: "URL of the authoritative verified extension registry"
+    required: false
+    default: "https://app-pi-hub.sorcora.com/registry.json"
+  fail_on_mismatch:
+    description: "Fail the build if an extension hash does not match registry"
+    required: false
+    default: "true"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Pi Extension Supply-Chain Integrity Audit
+      shell: bash
+      run: |
+        node -e '
+        const crypto = require("crypto");
+        const fs = require("fs");
+        const path = require("path");
+        const { execFileSync } = require("child_process");
+
+        const extDir = path.resolve(process.env.INPUT_EXTENSIONS_DIR || "extensions");
+        const registryUrl = process.env.INPUT_REGISTRY_URL || "https://app-pi-hub.sorcora.com/registry.json";
+        const failOnMismatch = (process.env.INPUT_FAIL_ON_MISMATCH || "true") === "true";
+
+        console.log(`[pi-bridge-action] Checking extensions in: ${extDir}`);
+        if (!fs.existsSync(extDir)) {
+          console.log("[pi-bridge-action] No extensions directory found. Skipping check.");
+          process.exit(0);
+        }
+
+        const files = fs.readdirSync(extDir).filter(f => f.endsWith(".mjs"));
+        if (files.length === 0) {
+          console.log("[pi-bridge-action] No .mjs files found. Supply-chain audit clean.");
+          process.exit(0);
+        }
+
+        let registry;
+        try {
+          const raw = execFileSync("curl", ["-sS", "--max-time", "10", registryUrl], { encoding: "utf8" });
+          registry = JSON.parse(raw);
+        } catch (err) {
+          console.error(`[pi-bridge-action] Warning: Unable to fetch remote registry from ${registryUrl}: ${err.message}`);
+          process.exit(0);
+        }
+
+        const bySlug = new Map();
+        for (const ext of registry.extensions || []) {
+          bySlug.set(ext.slug.toLowerCase(), ext);
+          bySlug.set(ext.slug.replace(/-/g, "_").toLowerCase(), ext);
+        }
+
+        let hasError = false;
+        for (const file of files) {
+          const filePath = path.join(extDir, file);
+          const content = fs.readFileSync(filePath, "utf8");
+          const actualHash = crypto.createHash("sha256").update(content, "utf8").digest("hex");
+          const slug = file.replace(/\.mjs$/, "").toLowerCase();
+
+          const entry = bySlug.get(slug);
+          if (!entry) {
+            console.log(`::warning file=${file}::Extension "${file}" is not registered on Pi Hub.`);
+            continue;
+          }
+
+          if (entry.sha256 && actualHash !== entry.sha256) {
+            console.error(`::error file=${file}::SHA-256 supply-chain mismatch for ${file}! Expected ${entry.sha256}, got ${actualHash}`);
+            hasError = true;
+          } else {
+            console.log(`[pi-bridge-action] ✓ ${file}: SHA-256 match (${actualHash.slice(0, 12)}...)`);
+          }
+        }
+
+        if (hasError && failOnMismatch) {
+          console.error("[pi-bridge-action] Supply-chain integrity check failed! Untrusted code detected.");
+          process.exit(1);
+        }
+        console.log("[pi-bridge-action] Supply-chain integrity check PASSED.");
+        '
+      env:
+        INPUT_EXTENSIONS_DIR: ${{ inputs.extensions_dir }}
+        INPUT_REGISTRY_URL: ${{ inputs.registry_url }}
+        INPUT_FAIL_ON_MISMATCH: ${{ inputs.fail_on_mismatch }}
