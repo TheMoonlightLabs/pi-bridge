@@ -80,9 +80,19 @@
       color: #e5e7eb;
       margin: 1.5rem 0;
     }
-    footer { text-align: center; margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.85rem; }
+    footer {
+      text-align: center;
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
+    ul { list-style: none; }
+    ul li { margin-bottom: 0.5rem; }
+    ul li::before { content: "→ "; color: var(--primary); }
   </style>
 </head>
 <body>
@@ -99,7 +109,7 @@
     <div class="grid">
       <div class="card">
         <h3>🛡️ SHA-256 Lockfile Verification</h3>
-        <p>Pins extension and skill code to authoritative cryptographic digests from <a href="https://app-pi-hub.sorcora.com/registry.json">app-pi-hub.sorcora.com/registry.json</a> before writing to disk.</p>
+        <p>Pins extension and skill code to authoritative cryptographic digests from <code>app-pi-hub.sorcora.com/registry.json</code> before writing to disk.</p>
       </div>
       <div class="card">
         <h3>⚡ Zero Runtime Dependencies</h3>
@@ -131,7 +141,7 @@ jobs:
       <h2>Machine-Readable Interfaces</h2>
       <p style="color: var(--text-muted); margin-bottom: 1rem;">Explore the open ecosystem endpoints:</p>
       <ul>
-        <li><a href="https://app-pi-hub.sorcora.com/registry.json">Verified Extension Registry (JSON)</a> — Schema v1.8.0 with 13 verified tools</li>
+        <li><a href="https://app-pi-hub.sorcora.com/registry.json">Verified Extension Registry (JSON)</a> — Schema v1.9.0 with 14 verified tools</li>
         <li><a href="https://app-pi-hub.sorcora.com/openapi.json">Pi Hub OpenAPI 3.1.0 Specification</a></li>
         <li><a href="https://app-pi-hub.sorcora.com/SKILL.md">Agent Skill Definition (SKILL.md)</a></li>
         <li><a href="https://github.com/TheMoonlightLabs/pi-bridge">GitHub Repository (TheMoonlightLabs/pi-bridge)</a></li>
